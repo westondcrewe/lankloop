@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
+/* ---------- Global color definitions ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --color-primary: #6366f1;      /* Indigo 500 */
+  --color-accent:  #f472b6;      /* Pink 400 */
+  --color-surface: #f9fafb;      /* Gray 50 */
+  --color-text:    #1f2937;      /* Gray 800 */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* 🌸 Pastel theme */
+  --color-primary-soft: #c7d2fe; /* Indigo 200 */
+  --color-accent-soft:  #fbcfe8; /* Pink 200 */
+  --color-surface-soft: #fefcfb; /* Creamy white */
+  --color-text-soft:    #6b7280; /* Gray 500 */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* 🎨 Gradient stops */
+  --gradient-start: #fdf2f8; /* light blush pink */
+  --gradient-mid:   #ede9fe; /* lavender tint */
+  --gradient-end:   #e0f2fe; /* soft sky blue */
+}
+/* Animated pastel gradient */
+@keyframes pastelShift {
+  0% {
+    --gradient-start: #fdf2f8; /* pink */
+    --gradient-mid:   #ede9fe; /* lavender */
+    --gradient-end:   #e0f2fe; /* blue */
+  }
+  33% {
+    --gradient-start: #fce7f3; /* light rose */
+    --gradient-mid:   #e0f2fe; /* blue tint */
+    --gradient-end:   #ede9fe; /* lavender */
+  }
+  66% {
+    --gradient-start: #e0f2fe; /* blue */
+    --gradient-mid:   #fdf2f8; /* pink */
+    --gradient-end:   #fbcfe8; /* light pink */
+  }
+  100% {
+    --gradient-start: #fdf2f8;
+    --gradient-mid:   #ede9fe;
+    --gradient-end:   #e0f2fe;
   }
 }
 
+/* Optional dark mode adaptation */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #111827;
+    --color-text: #f9fafb;
+
+    /* Softer tints for dark mode */
+    --color-primary-soft: #818cf8;
+    --color-accent-soft:  #f9a8d4;
+    --color-surface-soft: #1f2937;
+    --color-text-soft:    #d1d5db;
+  }
+}
+
+
+/* Base resets */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* using Tailwind’s color variables (these are auto-generated) */
+  animation: pastelShift 30s ease-in-out infinite alternate;
+  background-color: var(--color-surface, #f9fafb);
+  color: var(--color-gray-800, #1f2937);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: var(--color-gray-900, #111827);
+}
+
+h1 { font-size: 1.875rem; }   /* ~text-3xl */
+h2 { font-size: 1.5rem; }     /* ~text-2xl */
+h3 { font-size: 1.25rem; }    /* ~text-xl */
+p  { line-height: 1.6; }
+
+/* Links */
+a {
+  color: var(--color-primary, #6366f1);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-accent, #f472b6);
+}
+
+/* Utility-style custom classes (pure CSS) */
+.card {
+  background: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.15);
+}
+
+.btn-primary {
+  background-color: var(--color-primary, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.4rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: color-mix(in srgb, var(--color-primary, #6366f1) 85%, black);
 }
